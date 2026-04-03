@@ -11,10 +11,12 @@ Components:
     - feature_extractor: Time-domain and frequency-domain feature extraction
     - classifier: Presence and motion classification from features
     - backend: Common sensing backend interface
+    - person_classifier: Person characteristic classification (age, gender)
 
 Capabilities:
     - PRESENCE: Detect whether a person is present in the sensing area
     - MOTION: Classify motion level (absent / still / active)
+    - PERSON: Classify person characteristics (age group, gender, activity)
 
 Note: This module uses RSSI only. For higher-fidelity sensing (respiration,
 pose estimation), CSI-capable hardware and the full DensePose pipeline
@@ -41,18 +43,41 @@ from v1.src.sensing.backend import (
     CommodityBackend,
     Capability,
 )
+from v1.src.sensing.person_classifier import (
+    PersonClassifier,
+    PersonClassificationResult,
+    PersonProfile,
+    SimulatedHumanGenerator,
+    AgeGroup,
+    Gender,
+    PhysicalBuild,
+    ActivityLevel,
+)
 
 __all__ = [
+    # RSSI Collectors
     "LinuxWifiCollector",
     "SimulatedCollector",
     "WindowsWifiCollector",
     "WifiSample",
+    # Feature Extraction
     "RssiFeatureExtractor",
     "RssiFeatures",
+    # Presence Classification
     "PresenceClassifier",
     "SensingResult",
     "MotionLevel",
+    # Backend
     "SensingBackend",
     "CommodityBackend",
     "Capability",
+    # Person Classification
+    "PersonClassifier",
+    "PersonClassificationResult",
+    "PersonProfile",
+    "SimulatedHumanGenerator",
+    "AgeGroup",
+    "Gender",
+    "PhysicalBuild",
+    "ActivityLevel",
 ]
